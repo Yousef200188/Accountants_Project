@@ -1,0 +1,27 @@
+# حماية مجلد الإعدادات
+# Protect config directory
+
+# منع الوصول لجميع الملفات في هذا المجلد
+Order deny,allow
+Deny from all
+
+# منع تنفيذ ملفات PHP
+<Files "*.php">
+    Order deny,allow
+    Deny from all
+</Files>
+
+# منع الوصول لملفات قاعدة البيانات
+<Files "database.php">
+    Order deny,allow
+    Deny from all
+</Files>
+
+# منع عرض قائمة الملفات
+Options -Indexes
+
+# إخفاء معلومات الخادم
+<IfModule mod_headers.c>
+    Header unset Server
+    Header unset X-Powered-By
+</IfModule>

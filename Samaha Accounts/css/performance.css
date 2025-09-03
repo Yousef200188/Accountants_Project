@@ -1,0 +1,389 @@
+/* ملف CSS محسن للأداء - تحسين سرعة وسلاسة النظام */
+
+/* تحسين الأداء العام */
+* {
+    box-sizing: border-box;
+}
+
+/* تحسين الرسوم المتحركة */
+.optimized-animation {
+    will-change: transform, opacity;
+    transform: translateZ(0); /* تفعيل تسريع الأجهزة */
+    backface-visibility: hidden;
+}
+
+/* تحسين تأثيرات Glassmorphism للأداء */
+.glass-optimized {
+    background: rgba(56, 5, 71, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(74, 51, 82, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform;
+}
+
+.glass-optimized:hover {
+    transform: translateY(-1px) translateZ(0);
+    box-shadow: 0 8px 25px rgba(31, 38, 135, 0.3);
+}
+
+/* تحسين الأزرار */
+.btn-optimized {
+    transition: all 0.2s ease;
+    will-change: transform, box-shadow;
+    transform: translateZ(0);
+}
+
+.btn-optimized:hover {
+    transform: translateY(-2px) translateZ(0);
+}
+
+.btn-optimized:active {
+    transform: translateY(0) translateZ(0);
+    transition: all 0.1s ease;
+}
+
+/* تحسين حقول الإدخال */
+.input-optimized {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    will-change: border-color, box-shadow;
+}
+
+.input-optimized:focus {
+    border-color: rgba(147, 51, 234, 0.4);
+    box-shadow: 0 0 15px rgba(147, 51, 234, 0.2);
+    outline: none;
+}
+
+/* تحسين الكروت */
+.card-optimized {
+    transition: transform 0.25s ease;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.card-optimized:hover {
+    transform: translateY(-3px) translateZ(0);
+}
+
+/* تحسين الرسوم المتحركة للتحميل */
+.loading-optimized {
+    animation: spin 1s linear infinite;
+    will-change: transform;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg) translateZ(0); }
+    to { transform: rotate(360deg) translateZ(0); }
+}
+
+/* تحسين تأثيرات السحب والإفلات */
+.drag-optimized {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    will-change: transform, opacity;
+}
+
+.drag-optimized.dragging {
+    transform: rotate(3deg) scale(1.02) translateZ(0);
+    opacity: 0.8;
+    z-index: 1000;
+}
+
+.drop-zone-optimized {
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    will-change: background-color, border-color;
+}
+
+.drop-zone-optimized.drag-over {
+    background-color: rgba(147, 51, 234, 0.1);
+    border-color: rgba(147, 51, 234, 0.4);
+}
+
+/* تحسين الإشعارات */
+.notification-optimized {
+    transform: translateX(-50%) translateY(-20px) translateZ(0);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity;
+}
+
+.notification-optimized.show {
+    transform: translateX(-50%) translateY(0) translateZ(0);
+    opacity: 1;
+}
+
+/* تحسين الجداول */
+.table-optimized {
+    contain: layout style;
+}
+
+.table-row-optimized {
+    transition: background-color 0.15s ease;
+    will-change: background-color;
+}
+
+.table-row-optimized:hover {
+    background-color: rgba(147, 51, 234, 0.05);
+}
+
+/* تحسين القوائم المنسدلة */
+.dropdown-optimized {
+    transform: translateY(-10px) translateZ(0);
+    opacity: 0;
+    transition: all 0.2s ease;
+    will-change: transform, opacity;
+}
+
+.dropdown-optimized.show {
+    transform: translateY(0) translateZ(0);
+    opacity: 1;
+}
+
+/* تحسين الشريط الجانبي */
+.sidebar-optimized {
+    transition: transform 0.3s ease;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.sidebar-optimized.collapsed {
+    transform: translateX(-100%) translateZ(0);
+}
+
+/* تحسين الرسوم المتحركة للظهور */
+.fade-in-optimized {
+    animation: fadeInOptimized 0.4s ease-out;
+    will-change: opacity, transform;
+}
+
+@keyframes fadeInOptimized {
+    from {
+        opacity: 0;
+        transform: translateY(15px) translateZ(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) translateZ(0);
+    }
+}
+
+/* تحسين تأثيرات التمرير */
+.scroll-optimized {
+    scroll-behavior: smooth;
+    contain: layout;
+}
+
+/* تحسين الصور */
+.image-optimized {
+    will-change: transform;
+    transition: transform 0.2s ease;
+}
+
+.image-optimized:hover {
+    transform: scale(1.02) translateZ(0);
+}
+
+/* تحسين الخلفيات المتحركة */
+.bg-animated-optimized {
+    background-attachment: fixed;
+    will-change: background-position;
+}
+
+/* تحسين الجسيمات المتحركة */
+.particle-optimized {
+    will-change: transform;
+    animation: floatOptimized 4s ease-in-out infinite;
+    contain: layout style;
+}
+
+@keyframes floatOptimized {
+    0%, 100% {
+        transform: translateY(0) translateZ(0);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-15px) translateZ(0);
+        opacity: 0.7;
+    }
+}
+
+/* تحسين النوافذ المنبثقة */
+.modal-optimized {
+    backdrop-filter: blur(8px);
+    transition: opacity 0.25s ease;
+    will-change: opacity;
+}
+
+.modal-content-optimized {
+    transform: scale(0.9) translateZ(0);
+    opacity: 0;
+    transition: all 0.25s ease;
+    will-change: transform, opacity;
+}
+
+.modal-optimized.show .modal-content-optimized {
+    transform: scale(1) translateZ(0);
+    opacity: 1;
+}
+
+/* تحسين الرسوم البيانية */
+.chart-optimized {
+    contain: layout style;
+    will-change: transform;
+}
+
+/* تحسين الأيقونات */
+.icon-optimized {
+    transition: transform 0.15s ease;
+    will-change: transform;
+}
+
+.icon-optimized:hover {
+    transform: scale(1.1) translateZ(0);
+}
+
+/* تحسين النصوص المتحركة */
+.text-animated-optimized {
+    will-change: opacity;
+    animation: typewriterOptimized 2s steps(40, end);
+}
+
+@keyframes typewriterOptimized {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* تحسين الحدود المتحركة */
+.border-animated-optimized {
+    position: relative;
+    overflow: hidden;
+}
+
+.border-animated-optimized::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(147, 51, 234, 0.8), transparent);
+    transition: left 0.5s ease;
+    will-change: left;
+}
+
+.border-animated-optimized:hover::before {
+    left: 100%;
+}
+
+/* تحسين الشبكات */
+.grid-optimized {
+    contain: layout;
+    will-change: auto;
+}
+
+/* تحسين الفلاتر */
+.filter-optimized {
+    transition: all 0.2s ease;
+    will-change: opacity, transform;
+}
+
+.filter-optimized.hidden {
+    opacity: 0;
+    transform: scale(0.95) translateZ(0);
+    pointer-events: none;
+}
+
+/* تحسين الأداء للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .mobile-optimized {
+        will-change: auto;
+        transform: none !important;
+    }
+    
+    .mobile-optimized * {
+        animation-duration: 0.2s !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* تحسين الأداء للشاشات الكبيرة */
+@media (min-width: 1920px) {
+    .desktop-optimized {
+        contain: layout style paint;
+    }
+}
+
+/* تحسين الطباعة */
+@media print {
+    .print-optimized * {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+        backdrop-filter: none !important;
+    }
+}
+
+/* تحسين الوضع المظلم */
+@media (prefers-color-scheme: dark) {
+    .dark-optimized {
+        background: rgba(20, 20, 20, 0.9);
+        color: #ffffff;
+    }
+}
+
+/* تحسين الحركة المخفضة */
+@media (prefers-reduced-motion: reduce) {
+    .motion-reduced * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* فئات مساعدة للأداء */
+.gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.no-animation {
+    animation: none !important;
+    transition: none !important;
+}
+
+.smooth-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.contain-layout {
+    contain: layout;
+}
+
+.contain-style {
+    contain: style;
+}
+
+.contain-paint {
+    contain: paint;
+}
+
+.contain-all {
+    contain: layout style paint;
+}
+
+.stage-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.stage-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}

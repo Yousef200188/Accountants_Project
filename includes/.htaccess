@@ -1,0 +1,42 @@
+# حماية مجلد الملفات المشتركة
+# Protect includes directory
+
+# منع الوصول المباشر لملفات PHP
+<Files "*.php">
+    Order deny,allow
+    Deny from all
+</Files>
+
+# منع الوصول لملفات الإعدادات والتكوين
+<Files "*.inc">
+    Order deny,allow
+    Deny from all
+</Files>
+
+# منع الوصول لملفات النسخ الاحتياطية
+<FilesMatch "\.(bak|backup|old|tmp|temp)$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# منع عرض قائمة الملفات
+Options -Indexes
+
+# منع تنفيذ ملفات البرمجة
+<FilesMatch "\.(pl|py|jsp|asp|sh|cgi|exe|bat|cmd)$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# إخفاء معلومات الخادم
+<IfModule mod_headers.c>
+    Header unset Server
+    Header unset X-Powered-By
+</IfModule>
+
+# حماية من الهجمات الشائعة
+RewriteEngine On
+RewriteCond %{QUERY_STRING} (\<|%3C).*script.*(\>|%3E) [NC,OR]
+RewriteCond %{QUERY_STRING} GLOBALS(=|\[|\%[0-9A-Z]{0,2}) [OR]
+RewriteCond %{QUERY_STRING} _REQUEST(=|\[|\%[0-9A-Z]{0,2})
+RewriteRule ^(.*)$ - [F,L]

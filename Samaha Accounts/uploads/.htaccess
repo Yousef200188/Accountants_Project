@@ -1,0 +1,35 @@
+# حماية مجلد الملفات المرفوعة
+# Protect uploads directory
+
+# منع تنفيذ ملفات PHP وملفات البرمجة الأخرى
+<FilesMatch "\.(php|phtml|pl|py|jsp|asp|sh|cgi|exe|bat|cmd)$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# السماح بالوصول لجميع ملفات الصور
+<FilesMatch "\.(jpg|jpeg|png|gif|svg|ico|webp)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# منع عرض قائمة الملفات
+Options -Indexes
+
+# تحديد أنواع MIME للصور
+<IfModule mod_mime.c>
+    AddType image/jpeg .jpg .jpeg
+    AddType image/png .png
+    AddType image/gif .gif
+    AddType image/svg+xml .svg
+    AddType image/x-icon .ico
+    AddType image/webp .webp
+</IfModule>
+
+# إعدادات الأمان للصور
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpg|jpeg|png|gif|svg|ico|webp)$">
+        Header set Content-Disposition "inline"
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+</IfModule>

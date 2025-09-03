@@ -1,0 +1,51 @@
+# حماية مجلد الأيقونات
+# Protect icons directory
+
+# السماح فقط بملفات الصور
+<FilesMatch "\.(jpg|jpeg|png|gif|svg|ico|webp)$">
+    Order allow,deny
+    Allow from all
+    
+    # إعدادات الأمان للصور
+    <IfModule mod_headers.c>
+        Header set Content-Disposition "inline"
+        Header set X-Content-Type-Options "nosniff"
+        Header set Cache-Control "public, max-age=2592000"
+    </IfModule>
+</FilesMatch>
+
+# منع جميع الملفات الأخرى
+<FilesMatch "^(?!.*\.(jpg|jpeg|png|gif|svg|ico|webp)$).*$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# منع تنفيذ أي ملفات قابلة للتنفيذ
+<FilesMatch "\.(php|phtml|pl|py|jsp|asp|sh|cgi|exe|bat|cmd|js|html|htm)$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# منع عرض قائمة الملفات
+Options -Indexes
+
+# تحديد أنواع MIME للصور
+<IfModule mod_mime.c>
+    AddType image/jpeg .jpg .jpeg
+    AddType image/png .png
+    AddType image/gif .gif
+    AddType image/svg+xml .svg
+    AddType image/x-icon .ico
+    AddType image/webp .webp
+</IfModule>
+
+# تحسين الأداء - تفعيل التخزين المؤقت للصور
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 month"
+</IfModule>
